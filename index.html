@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PIJAK. — Toko Sepatu</title>
+<link rel="preload" href="anton.ttf" as="font" type="font/ttf" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="hero" id="beranda">
+<div class="hero-images" aria-hidden="true">
+  <div class="frame visible"><img class="photo running" src="hero/running.webp" alt="" fetchpriority="high"></div>
+  <div class="frame"><img class="photo casual" src="hero/casual.webp" alt=""></div>
+  <div class="frame"><img class="photo hiking" src="hero/hiking.webp" alt=""></div>
+  <div class="frame"><img class="photo trail" src="hero/trail.webp" alt=""></div>
+</div>
+<header>
+<a class="logo" href="#beranda">PIJAK<i></i></a>
+<nav><a href="#beranda">Beranda</a><button onclick="catalog()">Semua Sepatu</button><a href="#brands">Merek</a><a href="#aktivitas">Aktivitas</a><button onclick="calc()">Cek Ukuran</button></nav>
+<div class="icons">
+<button data-icon="search" aria-label="Cari sepatu" onclick="catalog()"></button>
+<button data-icon="heart" aria-label="Favorit" onclick="catalog(true)" id="fav"></button>
+<button id="bag" aria-label="Keranjang" onclick="cartView()" data-icon="bag"><sup hidden></sup></button>
+<button data-icon="menu" aria-label="Menu" onclick="menu()"></button></div>
+</header>
+<div class="copy">
+<h1>Sepatu baru.<br><em>LANGKAH PAS.</em></h1>
+<div class="rule"></div>
+<p id="subtitle">Pilih sepatumu, cek ukuran yang pas,<br>lalu belanja dengan yakin.</p>
+<div class="actions"><button class="primary" id="shop" onclick="catalog(false,current||-1)">Belanja Sekarang</button><button onclick="calc()" data-icon="ruler">Cek Ukuran Saya</button></div>
+</div>
+<div id="pager">
+  <div class="numbers" aria-hidden="true"><span class="active">01</span><span>02</span><span>03</span><span>04</span></div>
+</div>
+</section>
+<section id="sepatu" class="shelf">
+<div class="intro"><h2>Sepatu <br>Pilihan</h2><div class="rule"></div>
+<button class="link" onclick="catalog()">Lihat Semua</button></div>
+<div class="track" id="track"></div>
+<button class="next" data-icon="next" onclick="rotate()" aria-label="Sepatu berikutnya"></button>
+</section>
+<section id="brands">
+<div class="brandHead"><h2>Belanja per Merek</h2><input type="search" id="find" placeholder="Cari merek" aria-label="Cari merek" oninput="drawBrands()"></div>
+<div class="brandTabs"><button onclick="drawBrands(0)">Semua</button><button onclick="drawBrands(1)">Lokal</button><button onclick="drawBrands(2)">Internasional</button><span id="amount" aria-live="polite"></span></div>
+<div id="labels"></div>
+</section>
+<section id="aktivitas"><h2>Pilih Aktivitasmu</h2><div id="tiles"></div></section>
+<section id="panduan"><h2>Cara ukur kaki</h2><div id="steps"></div><button class="primary" onclick="calc()">Cek Ukuran Saya</button></section>
+</main>
+<footer><a class="logo" href="#beranda">PIJAK<i></i></a><p>Demo toko sepatu. Harga dan stok hanya simulasi. PIJAK tidak berafiliasi dengan merek yang ditampilkan.</p><button class="link" onclick="about()">Disclaimer & sumber</button></footer>
+<dialog aria-labelledby="title"><button class="close" aria-label="Tutup" data-icon="close" onclick="modal.close()"></button><div id="panel"></div></dialog>
+<script src="products.js"></script>
+<script src="app.js"></script>
+</body></html>
